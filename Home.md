@@ -12,6 +12,6 @@ LanceRocketの[Wiki](https://github.com/horie-t/lance-rocket/wiki)ページを�
 
 ### 7thステップ
 
-移植にあたっての調査内容は、[KOZOSのRISC-Vへの移植調査メモ|KOZOS-porting-research]を参照してください。
+移植にあたっての調査内容は、[[KOZOSのRISC-Vへの移植調査メモ|KOZOS-porting-research]]を参照してください。
 
 
