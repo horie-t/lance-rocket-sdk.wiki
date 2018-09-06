@@ -20,6 +20,14 @@ RISC-Vの場合、mtvecレジスタに割込みベクタを設定すればよい
 
 移植結果は、[KOZOS-7th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-7th-step)の通り。
 
+### 8thステップ
 
+なんだかんだで、ここも苦戦。本のレビューとかを見ても、このステップが一番難しいので、当然ですが。
 
+格好をつけて、7thステップで、mtvecの設定をVectoredモードでやってしまったので、システムコールのトラップハンドラをどうやって設定すればいいのかの調査に時間がかかってしまった。他にも、本のコードから外れる部分が多くなってしまって、単純な移植の勉強という意味ではちょっと失敗したかも。Directモードなら、本と同様に1つのハンドラで全部やるので、簡単にできたはず。
 
+「3.1.12 Machine Trap-Vector Base-Address Register (mtvec)」の「all synchronous exceptions into machine mode cause thepcto be set to the address in the BASE field」をちゃんと読んでいなくて、BASEのアドレスは、「user-mode soft-ware interrupts」の時にpcにセットされるものだと思いこんでしまった。
+
+この仕様は変だとは、RISC-V財団も思っているようで、コメントの部分で言い訳している。まあ、ハードの実装が楽なのは理解できるが、それをソフト屋さんに押し付けるのはどうなんだろう。
+
+移植結果は、[KOZOS-8th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-8th-step)の通り。
