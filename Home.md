@@ -31,3 +31,20 @@ RISC-Vの場合、mtvecレジスタに割込みベクタを設定すればよい
 この仕様は変だとは、RISC-V財団も思っているようで、コメントの部分で言い訳している。まあ、ハードの実装が楽なのは理解できるが、それをソフト屋さんに押し付けるのはどうなんだろう。
 
 移植結果は、[KOZOS-8th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-8th-step)の通り。
+
+### 9thステップ
+
+8thステップで、バグを仕込んでしまっていて、苦戦。
+
+ecall命令を実行した後は、ハンドラ側で、mepcを1命令分進めないといけなかった。でないと、戻った後にもecallを実行してします。
+Freedom E SDKで、ecallを使っいるサンプルプログラムを見て気付く。
+
+移植結果は、[KOZOS-9th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-9th-step)の通り。
+
+### 10thステップ
+
+CPUのアーキテクチャ依存の話はないので、写経でOK。
+
+しかし、K&Rの『[プログラミング言語C 第2版 ANSI規格準拠](https://www.amazon.co.jp/dp/4320026926)』で、mallocとfreeの仕方を解説していたとは、すっかり忘れていた。プログラミング言語の解説書のはずなのに、乱数の生成の実装方法とか、メモリ管理の仕方とかの実践的な例を使って、コーディング方法を説明しているなんて、理論と具体例のバランスが凄すぎる。
+
+移植結果は、[KOZOS-10th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-10th-step)の通り。
