@@ -48,3 +48,19 @@ CPUのアーキテクチャ依存の話はないので、写経でOK。
 しかし、K&Rの『[プログラミング言語C 第2版 ANSI規格準拠](https://www.amazon.co.jp/dp/4320026926)』で、mallocとfreeの仕方を解説していたとは、すっかり忘れていた。プログラミング言語の解説書のはずなのに、乱数の生成の実装方法とか、メモリ管理の仕方とかの実践的な例を使って、コーディング方法を説明しているなんて、理論と具体例のバランスが凄すぎる。
 
 移植結果は、[KOZOS-10th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-10th-step)の通り。
+
+### 11thステップ
+
+ここもCPUのアーキテクチャ依存の話はないので、写経。
+
+移植結果は、[KOZOS-11th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-11th-step)の通り。
+
+### 12thステップ
+
+ここで、ドハマり。
+
+外部割込みがあった時は、PLIC(Platform Level Interruput Controller)のClaim/Completeレジスタを読み書きしないと、再度同じ割込みが来てしまうのに気付けなかった。Freedom E SDKのサンプル・コードを見て気付く。こんな事、どこにも書いていないような...
+
+割込みがあった時、レジスタを全部退避しないと上手く行かない時があるみたい。commandスレッドがreceiveの後で正常に動かなくなってしまう。
+
+移植結果は、[KOZOS-12th-step](https://github.com/horie-t/lance-rocket-sdk/tree/KOZOS-12th-step)の通り。
